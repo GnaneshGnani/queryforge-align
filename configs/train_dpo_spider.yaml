@@ -1,0 +1,28 @@
+model_id: Qwen/Qwen2.5-Coder-7B-Instruct
+attn_implementation: sdpa
+load_in_4bit: true
+torch_dtype: bfloat16
+policy_device_map: auto
+reference_device_map: auto
+policy_max_memory:
+  0: 42GiB
+  1: 42GiB
+reference_max_memory:
+  2: 42GiB
+  3: 42GiB
+base_adapter_path: artifacts/runs/sft_spider/adapter
+train_preferences: data/preferences/spider_preferences.jsonl
+run_dir: artifacts/runs/dpo_spider
+objective: dpo
+max_length: 4096
+max_steps: 800
+gradient_accumulation_steps: 16
+per_device_train_batch_size: 1
+num_workers: 0
+learning_rate: 0.00001
+weight_decay: 0.0
+beta: 0.1
+logging_steps: 10
+save_steps: 100
+max_train_rows: null
+

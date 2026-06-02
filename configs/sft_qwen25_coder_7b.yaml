@@ -1,0 +1,43 @@
+model_id: Qwen/Qwen2.5-Coder-7B-Instruct
+attn_implementation: sdpa
+load_in_4bit: true
+torch_dtype: bfloat16
+device_map: auto
+max_memory:
+  0: 42GiB
+  1: 42GiB
+  2: 42GiB
+  3: 42GiB
+train_manifest: data/spider/manifests/train.jsonl
+validation_manifest: data/spider/manifests/validation.jsonl
+run_dir: artifacts/runs/sft_spider
+max_length: 4096
+max_train_rows: null
+max_eval_rows: 256
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+training:
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 16
+  learning_rate: 0.00002
+  num_train_epochs: 2
+  bf16: true
+  logging_steps: 10
+  save_steps: 250
+  eval_steps: 500
+  warmup_steps: 100
+  weight_decay: 0.0
+  dataloader_num_workers: 2
+  report_to: []
+

@@ -1,0 +1,17 @@
+model_id: Qwen/Qwen2.5-Coder-7B-Instruct
+attn_implementation: sdpa
+load_in_4bit: true
+torch_dtype: bfloat16
+device_map: auto
+max_memory:
+  0: 42GiB
+  1: 42GiB
+  2: 42GiB
+  3: 42GiB
+manifest_path: data/spider/manifests/validation.jsonl
+max_new_tokens: 256
+max_length: 4096
+temperature: 0.0
+top_p: 1.0
+execution_timeout_ops: 1000000
+

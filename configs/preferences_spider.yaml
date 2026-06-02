@@ -1,0 +1,5 @@
+candidates_path: data/preferences/spider_candidates.jsonl
+output_path: data/preferences/spider_preferences.jsonl
+min_score_gap: 0.5
+max_rows: null
+

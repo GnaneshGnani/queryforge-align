@@ -1,0 +1,26 @@
+model_id: Qwen/Qwen2.5-Coder-7B-Instruct
+attn_implementation: sdpa
+load_in_4bit: true
+torch_dtype: bfloat16
+device_map: auto
+max_memory:
+  0: 42GiB
+  1: 42GiB
+  2: 42GiB
+  3: 42GiB
+base_adapter_path: artifacts/runs/sft_spider/adapter
+train_preferences: data/preferences/spider_preferences.jsonl
+run_dir: artifacts/runs/simpo_spider
+objective: simpo
+max_length: 4096
+max_steps: 800
+gradient_accumulation_steps: 16
+per_device_train_batch_size: 1
+num_workers: 0
+learning_rate: 0.00001
+weight_decay: 0.0
+beta: 2.0
+gamma: 1.0
+logging_steps: 10
+save_steps: 25
+max_train_rows: null

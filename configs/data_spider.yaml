@@ -1,0 +1,10 @@
+dataset_name: xlangai/spider
+dataset_repo: xlangai/spider
+dataset_revision: 6232cc3fad6d54c62b3ba23a364083a98ff36a17
+dataset_zip_path: data/spider.zip
+output_root: data/spider
+artifacts_dir: artifacts
+train_split: train
+validation_split: validation
+max_train_rows: null
+max_validation_rows: null

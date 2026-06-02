@@ -1,0 +1,11 @@
+accelerate
+bitsandbytes
+datasets
+huggingface_hub
+peft
+pyyaml
+safetensors
+sentencepiece
+torch
+tqdm
+transformers
